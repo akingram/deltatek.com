@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Marine Services – Deltatek Group | Offshore Vessel & Marine Logistics Solutions</title>
+	
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="https://deltatekgroup.com/wp-content/uploads/2026/01/android-chrome-96x96-1.png" type="image/x-icon">
+	
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+	
+	<!-- CSS Libraries -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+	
+	<style>
+		/* ===== RESET & BASE STYLES ===== */
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		body {
+			font-family: 'Poppins', sans-serif;
+			color: #1e2a3e;
+			overflow-x: hidden;
+			background: #fff;
+		}
+		.page-wrapper { --theme_color: #0076b6; }
+		.container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+		.clearfix::after { content: ""; display: table; clear: both; }
+		.float_left { float: left; }
+		.float_right { float: right; }
+		
+		/* Buttons */
+		.thm-btn, .thm-btn2, .thm-btn-tr, .thm-tran-bg {
+			display: inline-block;
+			padding: 12px 30px;
+			background: #0076b6;
+			color: #fff;
+			font-weight: 600;
+			border: none;
+			transition: all 0.3s ease;
+			text-decoration: none;
+			border-radius: 40px;
+			cursor: pointer;
+		}
+		.thm-btn:hover, .thm-btn2:hover { background: #005f94; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,118,182,0.3); }
+		.thm-tran-bg {
+			background: rgba(0,118,182,0.9);
+			padding: 8px 20px;
+			border-radius: 30px;
+		}
+		.thm-btn-tr {
+			background: transparent;
+			border: 2px solid #0076b6;
+			color: #0076b6;
+		}
+		.thm-btn-tr:hover { background: #0076b6; color: #fff; transform: translateY(-3px); }
+		
+		/* Top Bar */
+		.top-bar {
+			background: #171718;
+			padding: 12px 0;
+			color: #e2e8f0;
+			font-size: 14px;
+		}
+		.top-bar-info li {
+			display: inline-block;
+			margin-right: 25px;
+			list-style: none;
+		}
+		.top-bar-info li i { margin-right: 8px; color: #0076b6; }
+		.right-column .link { margin-left: 20px; }
+		
+		/* Theme Menu */
+		.theme_menu {
+			background: rgba(255,255,255,0.98);
+			backdrop-filter: blur(5px);
+			box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+			padding: 15px 0;
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+			transition: 0.3s;
+		}
+		.theme_menu.scrolled { padding: 10px 0; box-shadow: 0 5px 25px rgba(0,0,0,0.1); }
+		.main-logo img { max-height: 55px; transition: 0.3s; }
+		.menuzord-menu {
+			display: flex;
+			justify-content: flex-end;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		.menuzord-menu li { margin-left: 28px; position: relative; }
+		.menuzord-menu li a {
+			text-decoration: none;
+			color: #242424;
+			font-weight: 500;
+			transition: 0.3s;
+			font-size: 15px;
+		}
+		.menuzord-menu li a:hover, .menuzord-menu li.active a { color: #0076b6; }
+		.dropdown .submenu {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			background: #fff;
+			box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+			min-width: 240px;
+			opacity: 0;
+			visibility: hidden;
+			transition: 0.3s;
+			list-style: none;
+			padding: 12px 0;
+			z-index: 99;
+			border-radius: 12px;
+		}
+		.dropdown:hover .submenu { opacity: 1; visibility: visible; }
+		.submenu li { margin: 0; padding: 8px 25px; }
+		.search_option button {
+			background: #0076b6;
+			border: none;
+			color: #fff;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			cursor: pointer;
+			transition: 0.3s;
+		}
+		.search_option button:hover { background: #005f94; transform: scale(1.05); }
+		
+		/* Inner Banner */
+		.inner-banner {
+			background: linear-gradient(135deg, #0f2b3d, #1a4a6e);
+			padding: 100px 0 60px;
+			text-align: center;
+			color: white;
+			position: relative;
+			overflow: hidden;
+		}
+		.inner-banner::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			right: -50%;
+			width: 200%;
+			height: 200%;
+			background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+		}
+		.inner-banner h3 { font-size: 3.2rem; font-weight: 800; margin-bottom: 20px; position: relative; display: none; }
+		.breadcumb-wrapper .list-inline { list-style: none; display: flex; justify-content: center; gap: 10px; position: relative; }
+		.breadcumb-wrapper a { color: #ffb347; text-decoration: none; }
+		
+		/* Service Category Sidebar */
+		.service-catergory {
+			list-style: none;
+			background: #f8fafc;
+			padding: 30px;
+			border-radius: 20px;
+			margin-bottom: 30px;
+			box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+		}
+		.service-catergory li {
+			padding: 14px 0;
+			border-bottom: 1px solid #e2e8f0;
+		}
+		.service-catergory li a {
+			color: #1e293b;
+			text-decoration: none;
+			font-weight: 500;
+			transition: 0.3s;
+			display: block;
+		}
+		.service-catergory li.active a, .service-catergory li a:hover {
+			color: #0076b6;
+			padding-left: 8px;
+		}
+		
+		/* Brochures & Contact Info */
+		.brochures { background: #f8fafc; padding: 30px; border-radius: 20px; margin-bottom: 30px; }
+		.inner-title h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; color: #1e293b; }
+		.brochures-lists { list-style: none; }
+		.brochures-lists li { margin-bottom: 15px; }
+		.brochures-lists li a { color: #0076b6; text-decoration: none; font-weight: 500; transition: 0.3s; }
+		.brochures-lists li a:hover { text-decoration: underline; padding-left: 5px; }
+		.contact-info2 {
+			background: linear-gradient(135deg, #0076b6, #005f94);
+			color: white;
+			padding: 35px;
+			border-radius: 20px;
+			margin-top: 30px;
+			box-shadow: 0 10px 30px rgba(0,118,182,0.2);
+		}
+		.contact-info2 a { color: white; text-decoration: none; }
+		.contact-info2 ul { list-style: none; margin: 25px 0; }
+		.contact-info2 ul li { margin-bottom: 12px; }
+		.contact-info2 .thm-btn { background: white; color: #0076b6; margin-top: 10px; }
+		
+		/* Content Area */
+		.service-content { padding: 20px 0; }
+		.service-content p { margin-bottom: 20px; line-height: 1.8; color: #334155; }
+		.service-content strong { color: #0076b6; font-weight: 600; }
+		.service-content h4 { color: #1e293b; font-weight: 700; margin: 30px 0 15px 0; font-size: 1.3rem; }
+		.service-content ul { margin: 20px 0 30px 25px; list-style: none; }
+		.service-content ul li { margin-bottom: 12px; padding-left: 28px; position: relative; line-height: 1.7; }
+		.service-content ul li:before {
+			content: "\f00c";
+			font-family: "Font Awesome 6 Free";
+			font-weight: 900;
+			color: #0076b6;
+			position: absolute;
+			left: 0;
+		}
+		
+		/* Hero Image */
+		.hero-image {
+			border-radius: 20px;
+			overflow: hidden;
+			margin-bottom: 30px;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+		}
+		.hero-image img { width: 100%; height: auto; transition: 0.5s; }
+		.hero-image:hover img { transform: scale(1.02); }
+		
+		/* Tabs for Vessel Specifications */
+		.tabs-box .tab-buttons {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 15px;
+			margin-bottom: 30px;
+			list-style: none;
+		}
+		.tab-btn {
+			padding: 12px 30px;
+			background: #f0f4f8;
+			border-radius: 40px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: 0.3s;
+		}
+		.tab-btn.active-btn, .tab-btn:hover {
+			background: #0076b6;
+			color: white;
+		}
+		.tabs-content .tab { display: none; animation: fadeIn 0.4s ease; }
+		.tabs-content .tab.active-tab { display: block; }
+		@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+		.vessel-spec {
+			background: #f8fafc;
+			padding: 30px;
+			border-radius: 20px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 30px;
+		}
+		.vessel-spec .img-box { flex: 1; min-width: 200px; }
+		.vessel-spec .img-box img { width: 100%; border-radius: 16px; }
+		.vessel-spec .text { flex: 2; }
+		.vessel-spec .text p { white-space: pre-line; font-family: monospace; font-size: 14px; line-height: 1.8; }
+		
+		/* Call Out */
+		.call-out {
+			background: linear-gradient(135deg, #f0f5f9, #e8f0f5);
+			padding: 55px 0;
+			margin-top: 30px;
+		}
+		.call-out h4 { font-size: 1.4rem; font-weight: 600; color: #1e293b; }
+		
+		/* Footer */
+		.main_footer {
+			background: #0c1a24;
+			color: #adb7c9;
+			padding: 70px 0 20px;
+		}
+		.main_footer a { color: #adb7c9; text-decoration: none; transition: 0.3s; }
+		.main_footer a:hover { color: #0076b6; }
+		
+		/* Scroll to Top */
+		.scroll-to-top {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			background: #0076b6;
+			width: 48px;
+			height: 48px;
+			text-align: center;
+			line-height: 48px;
+			border-radius: 50%;
+			color: #fff;
+			cursor: pointer;
+			display: none;
+			z-index: 999;
+			transition: 0.3s;
+			box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+		}
+		.scroll-to-top:hover { background: #005f94; transform: translateY(-5px); }
+		
+		/* Floating Chat */
+		.floating-chat {
+			position: fixed;
+			bottom: 30px;
+			left: 30px;
+			background: #0076b6;
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 22px;
+			cursor: pointer;
+			z-index: 99;
+			transition: 0.3s;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+		}
+		.floating-chat:hover { transform: scale(1.1); background: #005f94; }
+		
+		/* Responsive */
+		@media (max-width: 992px) {
+			.menuzord-menu { flex-direction: column; background: #fff; position: absolute; width: 100%; left: 0; top: 100%; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+			.menuzord-menu li { margin: 10px 0; }
+			.dropdown .submenu { position: static; opacity: 1; visibility: visible; box-shadow: none; padding-left: 20px; display: none; border-radius: 0; }
+			.dropdown:hover .submenu { display: block; }
+			.inner-banner h3 { font-size: 2.2rem; }
+			.vessel-spec { flex-direction: column; }
+		}
+	</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+	<div class="boxed_wrapper">
+		
+		<!-- Top Bar -->
+		<div class="top-bar">
+			<div class="container">
+				<div class="clearfix">
+					<ul class="float_left top-bar-info">
+						<li><i class="fas fa-phone-alt"></i> +1 (713) 337-4405</li>
+						<li><i class="fas fa-envelope"></i> deltatek@deltatekgroup.com</li>
+					</ul>
+					<div class="right-column float_right">
+						<div class="link">
+							<a href="#" class="thm-btn">Quick Mail</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Navigation Menu -->
+		<section class="theme_menu">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-md-3">
+						<div class="main-logo">
+							<a href="#"><img src="https://deltatekgroup.com/wp-content/uploads/2026/01/logo-nobg.png" alt="logo"></a>
+						</div>
+					</div>
+					<div class="col-md-9 menu-column">
+						<nav class="menuzord">
+							<ul class="menuzord-menu">
+								<li><a href="index.html">Home</a></li>
+								<li class="dropdown">
+									<a href="#">Our Presence</a>
+									<ul class="submenu">
+										<li><a href="nigeria.html">Nigeria</a></li>
+										<li><a href="guinea.html">Equatorial Guinea</a></li>
+										<li><a href="ghana.html">Ghana</a></li>
+										<li><a href="usa.html">USA</a></li>
+									</ul>
+								</li>
+								<li class="dropdown active">
+									<a href="#">Group Services</a>
+									<ul class="submenu">
+										<li><a href="EPCIC.html">EPCIC</a></li>
+										<li><a href="EPCM.html">EPCM</a></li>
+										<li><a href="Infrastructure.html">Infrastructure & Environment</a></li>
+										<li class="active"><a href="Marine.html">Marine Services</a></li>
+										<li><a href="Operation.html">Operations & Maintenance</a></li>
+										<li><a href="Manpower.html">Manpower Services</a></li>
+										<li><a href="Power.html">Power</a></li>
+									</ul>
+								</li>
+								<li class="dropdown"><a href="#">Overview</a><ul class="submenu"><li><a href="#">Group Managing Director</a></li></ul></li>
+								<li><a href="#">Contact</a></li>
+							</ul>
+						</nav>
+					</div>
+					<div class="right-column col-md-2 text-end">
+						<div class="search_option">
+							<button class="search"><i class="fas fa-search"></i></button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<!-- Inner Banner -->
+		<div class="inner-banner text-center">
+			<div class="container">
+				<h3 data-aos="fade-up">Advanced Analytics</h3>
+				<div class="breadcumb-wrapper" data-aos="fade-up" data-aos-delay="100">
+					<ul class="list-inline">
+						<li><a href="index.html">Home</a> &nbsp;/&nbsp;</li>
+						<li>Marine Services</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Main Content Row -->
+		<section style="padding: 70px 0;">
+			<div class="container">
+				<div class="row g-5">
+					
+					<!-- Sidebar -->
+					<div class="col-lg-4" data-aos="fade-right">
+						<ul class="service-catergory">
+							<li><a href="EPCIC.html">EPCIC</a></li>
+							<li><a href="EPCM.html">EPCM</a></li>
+							<li><a href="Infrastructure.html">Infrastructure & Environment</a></li>
+							<li class="active"><a href="Marine.html">Marine Services</a></li>
+							<li><a href="Operation.html">Operations & Maintenance</a></li>
+							<li><a href="Power.html">Power</a></li>
+							<li><a href="Manpower.html">Manpower Services</a></li>
+						</ul>
+						
+						<div class="brochures">
+							<div class="inner-title"><h3><i class="fas fa-download me-2" style="color:#0076b6;"></i> Service Resources</h3></div>
+							<ul class="brochures-lists">
+								<li><a href="#"><i class="far fa-file-pdf me-2"></i> Marine Overview (PDF)</a></li>
+								<li><a href="#"><i class="far fa-file-word me-2"></i> Sustainability Brief (PDF)</a></li>
+							</ul>
+						</div>
+						
+						<div class="contact-info2">
+							<h4><i class="fas fa-handshake me-2"></i> Let's talk about your project</h4>
+							<div class="text mt-3"><p>Our marine specialists are available to support every stage of your offshore and onshore developments.</p></div>
+							<ul>
+								<li><i class="fas fa-phone-alt me-2"></i> +1 (713) 337-4405</li>
+								<li><i class="fas fa-envelope me-2"></i> <a href="#">deltatek@deltatekgroup.com</a></li>
+							</ul>
+							<a href="#" class="thm-btn d-inline-block">Happy to help →</a>
+						</div>
+					</div>
+					
+					<!-- Content Area -->
+					<div class="col-lg-8" data-aos="fade-left">
+						<div class="hero-image">
+							<img src="https://deltatekgroup.com/wp-content/uploads/2026/01/marine1.jpg" alt="DeltaTek Marine Vessel Fleet">
+						</div>
+						
+						<div class="service-content">
+							<p>DeltaTek Group is poised to become a leading global marine vessel provider through the acquisition and operation of high-performance marine assets, including Anchor Handling Tug & Supply Vessels (AHTs), Derrick Lay Barges (DLB), and Platform Supply Vessels (PSV). These vessels are designed for outstanding performance, reliability, and versatility across demanding offshore environments.</p>
+							
+							<p>Our fleet is built for worldwide operations, supporting drilling units, non-self-propelled offshore construction and installation barges, and providing transportation, offshore accommodation, and logistics support for supplies and equipment used on oil and gas production platforms.</p>
+							
+							<h4><i class="fas fa-ship me-2"></i> Our Capabilities Include:</h4>
+							<ul>
+								<li>Anchor Handling and Towing Operations Support Services</li>
+								<li>Supply of Vessels including PSV, PSU, AHTS, MSV, and related classes</li>
+								<li>Provision of Offshore Accommodation Barges</li>
+								<li>Provision of Offshore Pipelay and Heavy Lift Construction Barges</li>
+								<li>Vessel Operations and Fleet Management</li>
+								<li>Marine Personnel Crewing</li>
+								<li>Marine Logistics Support Base</li>
+							</ul>
+							
+							<h3 style="font-size: 1.8rem; font-weight: 700; margin-top: 40px; margin-bottom: 25px; color: #1e293b;">ASSET & EQUIPMENT</h3>
+							
+							<!-- Vessel Tabs -->
+							<div class="tabs-outer">
+								<div class="tabs-box tabs-style-two">
+									<ul class="tab-buttons clearfix">
+										<li data-tab="tab-two" class="tab-btn active-btn">Swiber Resolute</li>
+										<li data-tab="tab-one" class="tab-btn">5000 BPH AHTS</li>
+									</ul>
+									
+									<div class="tabs-content">
+										<div class="tab active-tab" id="tab-two">
+											<div class="vessel-spec">
+												<div class="img-box">
+													<img src="https://deltatekgroup.com/wp-content/uploads/2026/01/swiber.jpg" alt="Swiber Resolute Vessel">
+												</div>
+												<div class="text">
+													<p><strong>GENERAL SPECIFICATION</strong><br><br>
+													Principal Dimensions<br>
+													Length Overall                127.40m<br>
+													Breadth Moulded              38.90m<br>
+													Depth Moulded                  9.00m<br>
+													Design Draft                    6.00m<br>
+													Main Hook Capacity        1,100MT<br>
+													Accommodation              300men<br>
+													Pipe Lay Capacity            2x60MT<br>
+													Horizontal type capable of 4" to 60"</p>
+												</div>
+											</div>
+										</div>
+										<div class="tab" id="tab-one">
+											<div class="vessel-spec">
+												<div class="img-box">
+													<img src="https://deltatekgroup.com/wp-content/uploads/2026/01/hadassah.jpg" alt="5000 BPH AHTS Vessel">
+												</div>
+												<div class="text">
+													<p><strong>5000 BPH AHTS HADASSAH T1 & T2</strong><br><br>
+													General Specification<br><br>
+													Principal Dimensions<br>
+													Length Overall                   59.20m<br>
+													Breadth Moulded            15.00m<br>
+													Depth Moulded                5.50m<br>
+													Summer Draft                    4.80m<br>
+													Free Deck Space               390 sq.m<br><br>
+													MACHINERY/PROPULSION<br>
+													Bollard Pull  Hadassah – T1 63T<br>
+													Bollard Pull  Hadassah – T2 64T</p>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<!-- Call Out Section -->
+		<div class="call-out">
+			<div class="container">
+				<div class="row align-items-center text-center text-md-start">
+					<div class="col-md-8">
+						<h4><i class="fas fa-chart-line me-3" style="color:#0076b6;"></i> Over 25 years experience in the oil and gas industry.</h4>
+					</div>
+					<div class="col-md-4 text-md-end mt-3 mt-md-0">
+						<a href="#" class="thm-btn-tr">Contact Us →</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Footer -->
+		<div class="main_footer">
+			<div class="container">
+				<div class="row g-4">
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Overview</h4>
+						<p>DeltaTek Group has a broad portfolio of business interests focused on Hydrocarbons, Minerals and Metals, Power and Infrastructure.</p>
+						<a href="#" class="thm-btn mt-3 d-inline-block" style="padding: 10px 25px;">MORE ABOUT US →</a>
+					</div>
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Our Services</h4>
+						<ul class="list-unstyled">
+							<li class="mb-2"><a href="EPCIC.html">EPCIC</a></li>
+							<li class="mb-2"><a href="EPCM.html">EPCM</a></li>
+							<li class="mb-2"><a href="Infrastructure.html">Infrastructure & Environment</a></li>
+							<li class="mb-2"><a href="Marine.html">Marine Services</a></li>
+							<li class="mb-2"><a href="Operations.html">Operations & Maintenance</a></li>
+							<li class="mb-2"><a href="Power.html">Power</a></li>
+							<li class="mb-2"><a href="Manpower.html">Manpower Services</a></li>
+						</ul>
+					</div>
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Get in touch</h4>
+						<address>7500 San Felipe Street, Houston, Texas 77063 USA</address>
+						<p><i class="fas fa-phone-alt me-2"></i> Phone: +1 713.337.4405</p>
+						<p><i class="fas fa-envelope me-2"></i> deltatek@deltatekgroup.com</p>
+					</div>
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Stay Informed</h4>
+						<p>Occasional updates from DeltaTek Group</p>
+						<div class="input-group mt-2">
+							<input type="email" id="footerEmail" class="form-control" placeholder="Your email" style="border-radius: 30px 0 0 30px;">
+							<button class="btn btn-primary" onclick="subscribeFooter()" style="border-radius: 0 30px 30px 0;">Subscribe</button>
+						</div>
+					</div>
+				</div>
+				<hr class="mt-5" style="border-color:#2c3e50">
+				<div class="row mt-3">
+					<div class="col-md-6">© Deltatek Group 2026. All rights reserved.</div>
+					<div class="col-md-6 text-md-end"><a href="#" class="me-3">Privacy & Policy</a> | <a href="#" class="ms-3">Terms & Conditions</a></div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Floating Elements -->
+		<div class="floating-chat"><i class="fas fa-comment-dots"></i></div>
+		<div class="scroll-to-top"><span class="fas fa-arrow-up"></span></div>
+	</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+	// Initialize AOS
+	AOS.init({ duration: 800, once: true, offset: 100 });
+	
+	// Tab Switching Functionality
+	const tabBtns = document.querySelectorAll('.tab-btn');
+	const tabs = document.querySelectorAll('.tab');
+	tabBtns.forEach(btn => {
+		btn.addEventListener('click', () => {
+			const targetId = btn.getAttribute('data-tab');
+			tabBtns.forEach(b => b.classList.remove('active-btn'));
+			btn.classList.add('active-btn');
+			tabs.forEach(tab => tab.classList.remove('active-tab'));
+			document.getElementById(targetId).classList.add('active-tab');
+		});
+	});
+	
+	// Search Button Alert
+	document.querySelector('.search')?.addEventListener('click', function() {
+		let query = prompt('🔍 Enter search term:');
+		if(query) alert('Search functionality for: "' + query + '" (demo)');
+	});
+	
+	// Quick Mail Button
+	document.querySelector('.top-bar .thm-btn')?.addEventListener('click', function(e) {
+		e.preventDefault();
+		window.location.href = 'mailto:deltatek@deltatekgroup.com?subject=Enquiry%20from%20Website';
+	});
+	
+	// Contact Info Button
+	document.querySelector('.contact-info2 .thm-btn')?.addEventListener('click', function(e) {
+		e.preventDefault();
+		window.location.href = 'mailto:deltatek@deltatekgroup.com?subject=Marine%20Services%20Enquiry';
+	});
+	
+	// Newsletter Subscription
+	window.subscribeFooter = function() {
+		let email = document.getElementById('footerEmail').value;
+		if(email && email.includes('@')) {
+			alert(`📧 Thanks for subscribing! Updates will be sent to ${email}`);
+			document.getElementById('footerEmail').value = '';
+		} else {
+			alert('Please enter a valid email address.');
+		}
+	};
+	
+	// Scroll to Top Button
+	const scrollBtn = document.querySelector('.scroll-to-top');
+	window.addEventListener('scroll', () => {
+		if(window.scrollY > 300) scrollBtn.style.display = 'block';
+		else scrollBtn.style.display = 'none';
+		
+		// Navbar scroll effect
+		const navbar = document.querySelector('.theme_menu');
+		if(window.scrollY > 50) navbar.classList.add('scrolled');
+		else navbar.classList.remove('scrolled');
+	});
+	scrollBtn.addEventListener('click', () => {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
+	
+	// Floating Chat
+	document.querySelector('.floating-chat')?.addEventListener('click', function() {
+		alert("💬 Live chat support: Our team will respond within minutes. Please email us for detailed inquiries.");
+	});
+	
+	// Dropdown responsiveness for mobile
+	if(window.innerWidth < 992) {
+		document.querySelectorAll('.dropdown > a').forEach(dropLink => {
+			dropLink.addEventListener('click', function(e) {
+				e.preventDefault();
+				let submenu = this.nextElementSibling;
+				if(submenu) submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+			});
+		});
+	}
+</script>
+</body>
+</html>

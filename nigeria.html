@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Nigeria – Deltatek Group | DeltaAfrik, DeltaTek Engineering, DeltaTek Marine & Offshore</title>
+	
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="https://deltatekgroup.com/wp-content/uploads/2026/01/android-chrome-96x96-1.png" type="image/x-icon">
+	
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+	
+	<!-- CSS Libraries -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+	
+	<style>
+		/* ===== RESET & BASE STYLES ===== */
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		body {
+			font-family: 'Poppins', sans-serif;
+			color: #1e2a3e;
+			overflow-x: hidden;
+			background: #fff;
+		}
+		.page-wrapper { --theme_color: #0076b6; }
+		.container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+		.clearfix::after { content: ""; display: table; clear: both; }
+		.float_left { float: left; }
+		.float_right { float: right; }
+		
+		/* Buttons */
+		.thm-btn, .thm-btn2, .thm-btn-tr {
+			display: inline-block;
+			padding: 12px 30px;
+			background: #0076b6;
+			color: #fff;
+			font-weight: 600;
+			border: none;
+			transition: all 0.3s ease;
+			text-decoration: none;
+			border-radius: 40px;
+			cursor: pointer;
+		}
+		.thm-btn:hover, .thm-btn2:hover { background: #005f94; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,118,182,0.3); }
+		.thm-btn-tr {
+			background: transparent;
+			border: 2px solid #0076b6;
+			color: #0076b6;
+		}
+		.thm-btn-tr:hover { background: #0076b6; color: #fff; transform: translateY(-3px); }
+		
+		/* Top Bar */
+		.top-bar {
+			background: #171718;
+			padding: 12px 0;
+			color: #e2e8f0;
+			font-size: 14px;
+		}
+		.top-bar-info li {
+			display: inline-block;
+			margin-right: 25px;
+			list-style: none;
+		}
+		.top-bar-info li i { margin-right: 8px; color: #0076b6; }
+		.right-column .link { margin-left: 20px; }
+		
+		/* Theme Menu */
+		.theme_menu {
+			background: rgba(255,255,255,0.98);
+			backdrop-filter: blur(5px);
+			box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+			padding: 15px 0;
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+			transition: 0.3s;
+		}
+		.theme_menu.scrolled { padding: 10px 0; box-shadow: 0 5px 25px rgba(0,0,0,0.1); }
+		.main-logo img { max-height: 55px; transition: 0.3s; }
+		.menuzord-menu {
+			display: flex;
+			justify-content: flex-end;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		.menuzord-menu li { margin-left: 28px; position: relative; }
+		.menuzord-menu li a {
+			text-decoration: none;
+			color: #242424;
+			font-weight: 500;
+			transition: 0.3s;
+			font-size: 15px;
+		}
+		.menuzord-menu li a:hover, .menuzord-menu li.active a { color: #0076b6; }
+		.dropdown .submenu {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			background: #fff;
+			box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+			min-width: 240px;
+			opacity: 0;
+			visibility: hidden;
+			transition: 0.3s;
+			list-style: none;
+			padding: 12px 0;
+			z-index: 99;
+			border-radius: 12px;
+		}
+		.dropdown:hover .submenu { opacity: 1; visibility: visible; }
+		.submenu li { margin: 0; padding: 8px 25px; }
+		.search_option button {
+			background: #0076b6;
+			border: none;
+			color: #fff;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			cursor: pointer;
+			transition: 0.3s;
+		}
+		.search_option button:hover { background: #005f94; transform: scale(1.05); }
+		
+		/* Inner Banner */
+		.inner-banner {
+			background: linear-gradient(135deg, #0f2b3d, #1a4a6e);
+			padding: 100px 0 60px;
+			text-align: center;
+			color: white;
+			position: relative;
+			overflow: hidden;
+		}
+		.inner-banner::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			right: -50%;
+			width: 200%;
+			height: 200%;
+			background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+		}
+		.inner-banner h3 { font-size: 3.2rem; font-weight: 800; margin-bottom: 20px; position: relative; display: none; }
+		.breadcumb-wrapper .list-inline { list-style: none; display: flex; justify-content: center; gap: 10px; position: relative; }
+		.breadcumb-wrapper a { color: #ffb347; text-decoration: none; }
+		
+		/* Section Title */
+		.section-title {
+			text-align: center;
+			margin-bottom: 50px;
+		}
+		.section-title h3 {
+			font-size: 2.5rem;
+			font-weight: 800;
+			background: linear-gradient(135deg, #0076b6, #ffb347);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			display: inline-block;
+		}
+		
+		/* Content Section */
+		.content-section {
+			padding: 80px 0;
+		}
+		.subsidiary-card {
+			background: #fff;
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+			transition: 0.4s ease;
+			margin-bottom: 40px;
+		}
+		.subsidiary-card:hover {
+			transform: translateY(-8px);
+			box-shadow: 0 20px 40px rgba(0,118,182,0.1);
+		}
+		.subsidiary-img {
+			padding: 40px 20px 20px;
+			text-align: center;
+			background: #f8fafc;
+		}
+		.subsidiary-img img {
+			max-height: 80px;
+			width: auto;
+			transition: 0.3s;
+		}
+		.subsidiary-card:hover .subsidiary-img img {
+			transform: scale(1.05);
+		}
+		.subsidiary-content {
+			padding: 25px;
+			text-align: center;
+		}
+		.subsidiary-content p {
+			color: #475569;
+			line-height: 1.7;
+			margin-bottom: 20px;
+		}
+		.btn-learn {
+			background: transparent;
+			border: 2px solid #0076b6;
+			color: #0076b6;
+			padding: 8px 25px;
+			border-radius: 40px;
+			font-weight: 500;
+			transition: 0.3s;
+			display: inline-block;
+			text-decoration: none;
+		}
+		.btn-learn:hover {
+			background: #0076b6;
+			color: #fff;
+		}
+		
+		/* Nigeria Map Section */
+		.nigeria-map {
+			background: #f8fafc;
+			padding: 50px;
+			border-radius: 30px;
+			margin: 40px 0;
+			text-align: center;
+		}
+		.nigeria-map i {
+			font-size: 8rem;
+			color: #0076b6;
+			opacity: 0.8;
+		}
+		
+		/* Office Info */
+		.office-card {
+			background: white;
+			padding: 25px;
+			border-radius: 16px;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+			height: 100%;
+			transition: 0.3s;
+		}
+		.office-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 15px 30px rgba(0,118,182,0.1);
+		}
+		.office-card i {
+			font-size: 2rem;
+			color: #0076b6;
+			margin-bottom: 15px;
+		}
+		
+		/* Call Out */
+		.call-out {
+			background: linear-gradient(135deg, #f0f5f9, #e8f0f5);
+			padding: 55px 0;
+			margin-top: 30px;
+		}
+		.call-out h4 { font-size: 1.4rem; font-weight: 600; color: #1e293b; }
+		
+		/* Footer */
+		.main_footer {
+			background: #0c1a24;
+			color: #adb7c9;
+			padding: 70px 0 20px;
+		}
+		.main_footer a { color: #adb7c9; text-decoration: none; transition: 0.3s; }
+		.main_footer a:hover { color: #0076b6; }
+		
+		/* Scroll to Top */
+		.scroll-to-top {
+			position: fixed;
+			bottom: 30px;
+			right: 30px;
+			background: #0076b6;
+			width: 48px;
+			height: 48px;
+			text-align: center;
+			line-height: 48px;
+			border-radius: 50%;
+			color: #fff;
+			cursor: pointer;
+			display: none;
+			z-index: 999;
+			transition: 0.3s;
+			box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+		}
+		.scroll-to-top:hover { background: #005f94; transform: translateY(-5px); }
+		
+		/* Floating Chat */
+		.floating-chat {
+			position: fixed;
+			bottom: 30px;
+			left: 30px;
+			background: #0076b6;
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 22px;
+			cursor: pointer;
+			z-index: 99;
+			transition: 0.3s;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+		}
+		.floating-chat:hover { transform: scale(1.1); background: #005f94; }
+		
+		/* Responsive */
+		@media (max-width: 992px) {
+			.menuzord-menu { flex-direction: column; background: #fff; position: absolute; width: 100%; left: 0; top: 100%; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+			.menuzord-menu li { margin: 10px 0; }
+			.dropdown .submenu { position: static; opacity: 1; visibility: visible; box-shadow: none; padding-left: 20px; display: none; border-radius: 0; }
+			.dropdown:hover .submenu { display: block; }
+			.inner-banner h3 { font-size: 2.2rem; }
+			.section-title h3 { font-size: 1.8rem; }
+		}
+	</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+	<div class="boxed_wrapper">
+		
+		<!-- Top Bar -->
+		<div class="top-bar">
+			<div class="container">
+				<div class="clearfix">
+					<ul class="float_left top-bar-info">
+						<li><i class="fas fa-phone-alt"></i> +1 (713) 337-4405</li>
+						<li><i class="fas fa-envelope"></i> deltatek@deltatekgroup.com</li>
+					</ul>
+					<div class="right-column float_right">
+						<div class="link">
+							<a href="#" class="thm-btn">Quick Mail</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Navigation Menu -->
+		<section class="theme_menu">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-md-3">
+						<div class="main-logo">
+							<a href="#"><img src="https://deltatekgroup.com/wp-content/uploads/2026/01/logo-nobg.png" alt="logo"></a>
+						</div>
+					</div>
+					<div class="col-md-9 menu-column">
+						<nav class="menuzord">
+							<ul class="menuzord-menu">
+								<li><a href="index.html">Home</a></li>
+								<li class="dropdown active">
+									<a href="#">Our Presence</a>
+									<ul class="submenu">
+										<li class="active"><a href="Nigeria.html">Nigeria</a></li>
+										<li><a href="Guinea.html">Equatorial Guinea</a></li>
+										<li><a href="Ghana.html">Ghana</a></li>
+										<li><a href="USA.html">USA</a></li>
+									</ul>
+								</li>
+								<li class="dropdown">
+									<a href="#">Group Services</a>
+									<ul class="submenu">
+										<li><a href="EPCIC.html">EPCIC</a></li>
+										<li><a href="EPCM.html">EPCM</a></li>
+										<li><a href="Infrastructure.html">Infrastructure & Environment</a></li>
+										<li><a href="Marine.html">Marine Services</a></li>
+										<li><a href="Operations.html">Operations & Maintenance</a></li>
+										<li><a href="Manpower.html">Manpower Services</a></li>
+										<li><a href="Power.html">Power</a></li>
+									</ul>
+								</li>
+								<li class="dropdown"><a href="overview.html">Overview</a><ul class="submenu"><li><a href="overview.html">Group Managing Director</a></li></ul></li>
+								<li><a href="Contact.html">Contact</a></li>
+							</ul>
+						</nav>
+					</div>
+					<div class="right-column col-md-2 text-end">
+						<div class="search_option">
+							<button class="search"><i class="fas fa-search"></i></button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<!-- Inner Banner -->
+		<div class="inner-banner text-center">
+			<div class="container">
+				<h3 data-aos="fade-up">Performance</h3>
+				<div class="breadcumb-wrapper" data-aos="fade-up" data-aos-delay="100">
+					<ul class="list-inline">
+						<li><a href="#">Home</a> &nbsp;/&nbsp;</li>
+						<li>Nigeria</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Nigeria Main Content -->
+		<section class="content-section" data-aos="fade-up">
+			<div class="container">
+				<div class="section-title">
+					<h3>Nigeria</h3>
+				</div>
+				
+				<!-- Subsidiary 1: DeltaAfrik Engineering Limited -->
+				<div class="subsidiary-card" data-aos="fade-up" data-aos-delay="100">
+					<div class="row align-items-center">
+						<div class="col-md-3">
+							<div class="subsidiary-img">
+								<img src="https://deltatekgroup.com/wp-content/uploads/2026/01/deltaafrik-logo-1.jpg" alt="DeltaAfrik Engineering Limited Logo">
+							</div>
+						</div>
+						<div class="col-md-9">
+							<div class="subsidiary-content text-start">
+								<p>DeltaAfrik Engineering Limited is focused on long-term business relationships with our customers which has helped us become one of the largest and leading Engineering, Procurement and Construction Management services provider in the sub-Saharan Africa region providing world-class project delivery services to the oil and gas, power, infrastructure and environment industries.</p>
+								<a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Subsidiary 2: DeltaTek Engineering Limited -->
+				<div class="subsidiary-card" data-aos="fade-up" data-aos-delay="200">
+					<div class="row align-items-center">
+						<div class="col-md-3">
+							<div class="subsidiary-img">
+								<img src="https://deltatekgroup.com/wp-content/uploads/2026/01/deltatek-engr-logo.png" alt="DeltaTek Engineering Limited Logo">
+							</div>
+						</div>
+						<div class="col-md-9">
+							<div class="subsidiary-content text-start">
+								<p>DeltaTek Engineering Limited is a leading global provider of integrated energy solutions to clients in the Oil & Gas technology, Environmental, Power and Process industries in the sub-Sahara Africa region with good reputation and excellent Business practices.</p>
+								<p class="mt-2">Our broad portfolio of business Interests focused on hydrocarbons, minerals and metals, power and infrastructure has greatly enhanced our expertise and skilled resources in delivery of specialized manpower support, operations & maintenance, crew management and subsea & topside Integration services to our customers.</p>
+								<a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Subsidiary 3: DeltaTek Marine Services Limited -->
+				<div class="subsidiary-card" data-aos="fade-up" data-aos-delay="300">
+					<div class="row align-items-center">
+						<div class="col-md-3">
+							<div class="subsidiary-img">
+								<img src="https://deltatekgroup.com/wp-content/uploads/2026/01/deltatek-marine-logo.png" alt="DeltaTek Marine Services Limited Logo">
+							</div>
+						</div>
+						<div class="col-md-9">
+							<div class="subsidiary-content text-start">
+								<p>DeltaTek Marine Services Limited is a marine services provider for non-self-propelled offshore construction, installation barges, drilling units, offshore transportation and accommodation and logistics support for the oil and gas production platforms.</p>
+								<a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Subsidiary 4: DeltaTek Offshore Limited -->
+				<div class="subsidiary-card" data-aos="fade-up" data-aos-delay="400">
+					<div class="row align-items-center">
+						<div class="col-md-3">
+							<div class="subsidiary-img">
+								<img src="https://deltatekgroup.com/wp-content/uploads/2026/01/DTO-LOGO1.png" alt="DeltaTek Offshore Limited Logo">
+							</div>
+						</div>
+						<div class="col-md-9">
+							<div class="subsidiary-content text-start">
+								<p>DeltaTek Offshore Limited is a leading engineering, procurement, construction, installation, and commissioning (EPCIC) service provider that delivers value to customers throughout the full spectrum of offshore oil and gas projects.</p>
+								<a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Nigeria Office Information -->
+				<div class="row mt-5" data-aos="fade-up" data-aos-delay="500">
+					<div class="col-md-4">
+						<div class="office-card text-center">
+							<i class="fas fa-map-marker-alt"></i>
+							<h5 class="fw-bold mt-2">Lagos Office</h5>
+							<p class="small mb-0">Bay Atlantic Tower<br>4 Freedom Road, Off Lekki-Epe Express Way<br>Ikate-Lekki Phase 1, Lagos</p>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="office-card text-center">
+							<i class="fas fa-phone-alt"></i>
+							<h5 class="fw-bold mt-2">Phone</h5>
+							<p class="small mb-0">+234 226 1000 – 2</p>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="office-card text-center">
+							<i class="fas fa-envelope"></i>
+							<h5 class="fw-bold mt-2">Email</h5>
+							<p class="small mb-0">deltatek@deltatekgroup.com</p>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Nigeria Map Decoration -->
+				<div class="nigeria-map" data-aos="zoom-in" data-aos-delay="600">
+					<i class="fas fa-map-marked-alt"></i>
+					<h4 class="mt-3 fw-bold">Strategic Presence in Nigeria</h4>
+					<p class="mb-0">Serving the oil and gas industry across the Niger Delta and beyond</p>
+				</div>
+			</div>
+		</section>
+		
+		<!-- Call Out Section -->
+		<div class="call-out">
+			<div class="container">
+				<div class="row align-items-center text-center text-md-start">
+					<div class="col-md-8">
+						<h4><i class="fas fa-chart-line me-3" style="color:#0076b6;"></i> Delivering energy and infrastructure services through disciplined execution and technical expertise.</h4>
+					</div>
+					<div class="col-md-4 text-md-end mt-3 mt-md-0">
+						<a href="#" class="thm-btn-tr">Contact Us →</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Footer -->
+		<div class="main_footer">
+			<div class="container">
+				<div class="row g-4">
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Overview</h4>
+						<p>DeltaTek Group has a broad portfolio of business interests focused on Hydrocarbons, Minerals and Metals, Power and Infrastructure.</p>
+						<a href="#" class="thm-btn mt-3 d-inline-block" style="padding: 10px 25px;">MORE ABOUT US →</a>
+					</div>
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Our Services</h4>
+						<ul class="list-unstyled">
+							<li class="mb-2"><a href="EPCIC.html">EPCIC</a></li>
+							<li class="mb-2"><a href="EPCM.html">EPCM</a></li>
+							<li class="mb-2"><a href="Infrastructure.html">Infrastructure & Environment</a></li>
+							<li class="mb-2"><a href="Marine.html">Marine Services</a></li>
+							<li class="mb-2"><a href="Operations.html">Operations & Maintenance</a></li>
+							<li class="mb-2"><a href="Power.html">Power</a></li>
+							<li class="mb-2"><a href="Manpower.html">Manpower Services</a></li>
+						</ul>
+					</div>
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Get in touch</h4>
+						<address>7500 San Felipe Street, Houston, Texas 77063 USA</address>
+						<p><i class="fas fa-phone-alt me-2"></i> Phone: +1 713.337.4405</p>
+						<p><i class="fas fa-envelope me-2"></i> deltatek@deltatekgroup.com</p>
+					</div>
+					<div class="col-md-3">
+						<h4 class="text-white mb-3">Stay Informed</h4>
+						<p>Occasional updates from DeltaTek Group</p>
+						<div class="input-group mt-2">
+							<input type="email" id="footerEmail" class="form-control" placeholder="Your email" style="border-radius: 30px 0 0 30px;">
+							<button class="btn btn-primary" onclick="subscribeFooter()" style="border-radius: 0 30px 30px 0;">Subscribe</button>
+						</div>
+					</div>
+				</div>
+				<hr class="mt-5" style="border-color:#2c3e50">
+				<div class="row mt-3">
+					<div class="col-md-6">© Deltatek Group 2026. All rights reserved.</div>
+					<div class="col-md-6 text-md-end"><a href="#" class="me-3">Privacy & Policy</a> | <a href="#" class="ms-3">Terms & Conditions</a></div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Floating Elements -->
+		<div class="floating-chat"><i class="fas fa-comment-dots"></i></div>
+		<div class="scroll-to-top"><span class="fas fa-arrow-up"></span></div>
+	</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+	// Initialize AOS
+	AOS.init({ duration: 800, once: true, offset: 100 });
+	
+	// Search Button Alert
+	document.querySelector('.search')?.addEventListener('click', function() {
+		let query = prompt('🔍 Enter search term:');
+		if(query) alert('Search functionality for: "' + query + '" (demo)');
+	});
+	
+	// Quick Mail Button
+	document.querySelector('.top-bar .thm-btn')?.addEventListener('click', function(e) {
+		e.preventDefault();
+		window.location.href = 'mailto:deltatek@deltatekgroup.com?subject=Enquiry%20from%20Website';
+	});
+	
+	// Learn More Buttons
+	document.querySelectorAll('.btn-learn').forEach(btn => {
+		btn.addEventListener('click', function(e) {
+			e.preventDefault();
+			alert('📄 For more information about our Nigerian subsidiaries, please contact our Lagos office directly.');
+		});
+	});
+	
+	// Newsletter Subscription
+	window.subscribeFooter = function() {
+		let email = document.getElementById('footerEmail').value;
+		if(email && email.includes('@')) {
+			alert(`📧 Thanks for subscribing! Updates will be sent to ${email}`);
+			document.getElementById('footerEmail').value = '';
+		} else {
+			alert('Please enter a valid email address.');
+		}
+	};
+	
+	// Scroll to Top Button
+	const scrollBtn = document.querySelector('.scroll-to-top');
+	window.addEventListener('scroll', () => {
+		if(window.scrollY > 300) scrollBtn.style.display = 'block';
+		else scrollBtn.style.display = 'none';
+		
+		// Navbar scroll effect
+		const navbar = document.querySelector('.theme_menu');
+		if(window.scrollY > 50) navbar.classList.add('scrolled');
+		else navbar.classList.remove('scrolled');
+	});
+	scrollBtn.addEventListener('click', () => {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
+	
+	// Floating Chat
+	document.querySelector('.floating-chat')?.addEventListener('click', function() {
+		alert("💬 Live chat support: Our team will respond within minutes. Please email us for detailed inquiries.");
+	});
+	
+	// Dropdown responsiveness for mobile
+	if(window.innerWidth < 992) {
+		document.querySelectorAll('.dropdown > a').forEach(dropLink => {
+			dropLink.addEventListener('click', function(e) {
+				e.preventDefault();
+				let submenu = this.nextElementSibling;
+				if(submenu) submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+			});
+		});
+	}
+</script>
+</body>
+</html>
